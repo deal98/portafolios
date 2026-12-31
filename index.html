@@ -12,11 +12,12 @@
     <meta property="og:image" content="https://deal98.github.io/portafolios/img/portada.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://deal98.github.io/portafolios/">
-    <meta name="theme-color" content="#edf4ea">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23edf4ea'/%3E%3Cpath d='M6 0v32M10 0v32' stroke='%23b3202a' stroke-width='2'/%3E%3Ctext x='21' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%2310261c'%3ED%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#4338ca">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234338ca'/%3E%3Cpath d='M11 10l-6 6 6 6M21 10l6 6-6 6M18.5 8l-5 16' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/styles.css">
     <script>document.documentElement.classList.add('js');</script>
     <script src="js/main.js" defer></script>
@@ -24,213 +25,331 @@
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-<header class="fila cabecera">
-    <div class="cuerpo">
-        <a class="nombre" href="./">Diego Lopez</a>
-        <nav aria-label="Principal">
+<header class="barra">
+    <div class="contenedor barra-fila">
+        <a class="marca" href="./">
+            <span class="marca-logo" aria-hidden="true">&lt;/&gt;</span>
+            <span>Diego Lopez</span>
+        </a>
+        <button type="button" class="menu-boton solo-js" id="menu-boton" aria-expanded="false" aria-controls="menu" aria-label="Menú">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <nav class="menu" id="menu" aria-label="Principal">
             <a href="#proyectos">Proyectos</a>
+            <a href="#herramientas">Herramientas</a>
             <a href="#experiencia">Experiencia</a>
-            <a href="#estudios">Estudios</a>
             <a href="#contacto">Contacto</a>
+            <a class="boton boton-indigo" href="#contacto">Escríbeme</a>
         </nav>
     </div>
 </header>
 
 <main id="contenido" tabindex="-1">
 
-    <section class="fila hero">
-        <div class="cuerpo">
-            <h1>Primero estudié contaduría. Desde 2019 hago software.</h1>
-            <p>Soy Diego Lopez, desarrollador full stack en El Salvador. He trabajado en sistemas de inventario, de clínicas y de hospitales, casi siempre con Laravel, y en mis últimos proyectos también con la parte de accesos, bases de datos y despliegues.</p>
-            <div class="acciones">
-                <a class="boton" href="#contacto">Escríbeme</a>
-                <a class="enlace" href="https://github.com/deal98" rel="noopener">Ver el código público</a>
-            </div>
-        </div>
-    </section>
-
-    <section id="proyectos" aria-labelledby="t-proyectos">
-        <div class="fila intro">
-            <div class="cuerpo">
-                <h2 id="t-proyectos">Proyectos propios</h2>
-                <p>Estos cuatro son míos. El código es privado, así que aquí cuento qué hacen y en qué punto están. Si quieres verlos funcionando, te hago una demostración.</p>
-            </div>
-        </div>
-
-        <article class="fila proyecto">
-            <div class="cuerpo">
-                <h3>Facturación electrónica para El Salvador</h3>
-                <p>En El Salvador las facturas se emiten como documentos electrónicos (DTE) ante el Ministerio de Hacienda. Hice una API a la que se conecta cualquier sistema: recibe la venta, arma el documento, lo numera, lo firma y guarda el resultado. Una sola instalación atiende a varias empresas, con sus sucursales.</p>
-                <div class="asiento">
-                    <h4>Recorrido de una venta</h4>
-                    <ol>
-                        <li><span class="num" aria-hidden="true">1</span><strong>El sistema envía la venta</strong><span>Cada petición va firmada. Si se repite, no se factura dos veces.</span></li>
-                        <li><span class="num" aria-hidden="true">2</span><strong>Se valida y se numera</strong><span>Contra los esquemas de Hacienda, antes de firmar.</span></li>
-                        <li><span class="num" aria-hidden="true">3</span><strong>Se firma</strong><span>Con el certificado de cada empresa.</span></li>
-                        <li><span class="num" aria-hidden="true">4</span><strong>Se transmite</strong><span>Si Hacienda no responde, queda en cola y se reintenta.</span></li>
-                        <li><span class="num" aria-hidden="true">5</span><strong>Se avisa de vuelta</strong><span>El sistema que vendió recibe el estado del documento.</span></li>
-                    </ol>
-                    <p class="total">11 tipos de documento, libros de IVA y más de 600 pruebas automáticas</p>
+    <section class="portada">
+        <div class="contenedor portada-rejilla">
+            <div class="portada-texto">
+                <h1 class="entra">Hola, soy <span class="nombre">Diego Lopez</span>.
+                    <span class="oficio">Desarrollador full stack.</span></h1>
+                <p class="entra">Sistemas web y apps móviles con Laravel, Vue, React y Flutter.</p>
+                <div class="acciones entra">
+                    <a class="boton boton-blanco" href="#proyectos">Ver proyectos</a>
+                    <a class="boton boton-contorno" href="#contacto">Escríbeme</a>
                 </div>
-                <dl class="ficha">
-                    <div><dt>Estado:</dt> <dd>Funciona en modo simulado. Falta probarlo contra el servicio real de Hacienda.</dd></div>
-                    <div><dt>Hecho con:</dt> <dd>Laravel 12, PostgreSQL, Redis, React, TypeScript</dd></div>
-                </dl>
-            </div>
-        </article>
-
-        <article class="fila proyecto">
-            <div class="cuerpo restaurante">
-                <div>
-                    <h3>Restaurante, de la mesa a la factura</h3>
-                    <p>El cliente escanea el código de su mesa, ve el menú y pide desde el teléfono. El pedido aparece en cocina, caja lo cobra completo o dividido, y la venta se factura con el sistema de arriba. Si la facturación no está conectada, el restaurante sigue vendiendo y los documentos quedan pendientes.</p>
-                    <dl class="ficha">
-                        <div><dt>Hecho con:</dt> <dd>Laravel 12, PostgreSQL, React, TypeScript</dd></div>
-                    </dl>
-                </div>
-                <dl class="roles">
-                    <div><dt>Cliente</dt><dd>Menú, pedido y cuenta desde el código QR</dd></div>
-                    <div><dt>Mesero</dt><dd>Salón, mesas y reservas</dd></div>
-                    <div><dt>Cocina</dt><dd>Platos en cola, en preparación y listos</dd></div>
-                    <div><dt>Caja</dt><dd>Cobros, cortes y facturas</dd></div>
-                </dl>
-            </div>
-        </article>
-
-        <article class="fila proyecto">
-            <div class="cuerpo">
-                <h3>Misión El Salvador</h3>
-                <p>Un juego para aprender inglés atendiendo turistas en lugares reales del país: sirves pupusas en El Tunco, manejas un taxi desde el aeropuerto, das café en Ataco. Funciona sin internet y guarda el avance en el teléfono.</p>
-                <div class="telefonos" tabindex="0" role="region" aria-label="Capturas de Misión El Salvador">
-                    <img src="img/mision-mapa.webp" alt="Mapa de El Salvador con nueve misiones numeradas" width="780" height="1600" loading="lazy">
-                    <img src="img/mision-ruta-de-las-flores.webp" alt="Conversación en inglés con una visitante en un café de Ataco" width="780" height="1600" loading="lazy">
-                    <img src="img/mision-pasaporte.webp" alt="Pasaporte del juego con los sellos de cada lugar" width="780" height="1600" loading="lazy">
-                </div>
-                <dl class="ficha">
-                    <div><dt>Estado:</dt> <dd>Prototipo jugable en Android, todavía sin publicar.</dd></div>
-                    <div><dt>Hecho con:</dt> <dd>Flutter, Dart</dd></div>
-                </dl>
-            </div>
-        </article>
-
-        <article class="fila proyecto">
-            <div class="cuerpo academica">
-                <h3>Plataforma académica</h3>
-                <div>
-                    <p>Para colegios y universidades: matrículas, cuotas, tareas y notas, con un portal donde el alumno y su encargado ven lo suyo. Los pagos generan su comprobante y, cuando toca, la factura electrónica.</p>
-                    <dl class="ficha">
-                        <div><dt>Estado:</dt> <dd>Versión inicial terminada, sin desplegar todavía.</dd></div>
-                        <div><dt>Hecho con:</dt> <dd>Laravel 12, PostgreSQL, React, Tailwind CSS</dd></div>
-                    </dl>
-                </div>
-            </div>
-        </article>
-
-        <div class="fila proyecto">
-            <div class="cuerpo">
-                <h3>Código que sí puedes abrir</h3>
-                <p>Son ejercicios y prácticas, más pequeños que lo anterior.</p>
-                <ul class="repos">
-                    <li><a href="https://github.com/deal98/tienda" rel="noopener">tienda</a><span>API en Laravel</span></li>
-                    <li><a href="https://github.com/deal98/tienda-app" rel="noopener">tienda-app</a><span>la interfaz de esa tienda, en React</span></li>
-                    <li><a href="https://github.com/deal98/cursoapis" rel="noopener">cursoapis</a><span>Web API en ASP.NET Core con Entity Framework</span></li>
-                    <li><a href="https://github.com/deal98/BlazorAppVisualStudio" rel="noopener">BlazorAppVisualStudio</a><span>catálogo de productos en Blazor</span></li>
-                    <li><a href="https://github.com/deal98/crudcore" rel="noopener">crudcore</a><span>agenda de contactos en ASP.NET MVC con procedimientos almacenados</span></li>
+                <ul class="logos entra">
+                    <li><i class="fa-brands fa-laravel" role="img" aria-label="Laravel" title="Laravel"></i></li>
+                    <li><i class="fa-brands fa-php" role="img" aria-label="PHP" title="PHP"></i></li>
+                    <li><i class="fa-brands fa-vuejs" role="img" aria-label="Vue" title="Vue"></i></li>
+                    <li><i class="fa-brands fa-react" role="img" aria-label="React" title="React"></i></li>
+                    <li><i class="fa-brands fa-node-js" role="img" aria-label="Node.js" title="Node.js"></i></li>
+                    <li><i class="fa-brands fa-docker" role="img" aria-label="Docker" title="Docker"></i></li>
+                    <li><i class="fa-brands fa-gitlab" role="img" aria-label="GitLab" title="GitLab"></i></li>
                 </ul>
             </div>
+
+            <div class="escena entra">
+                <div class="ventana">
+                    <div class="ventana-barra">
+                        <span class="puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <div class="pestanas" role="tablist" aria-label="Archivos de ejemplo">
+                            <button type="button" role="tab" id="tab-diego" aria-controls="cod-diego" aria-selected="true">diego.php</button>
+                            <button type="button" role="tab" id="tab-factura" aria-controls="cod-factura" aria-selected="false" tabindex="-1">factura.php</button>
+                            <button type="button" role="tab" id="tab-mision" aria-controls="cod-mision" aria-selected="false" tabindex="-1">mision.dart</button>
+                        </div>
+                    </div>
+<pre class="codigo" role="tabpanel" id="cod-diego" aria-labelledby="tab-diego" tabindex="0"><code><span class="k">&lt;?php</span>
+<span class="v">$diego</span> = <span class="k">new</span> <span class="c">Desarrollador</span>(
+    backend: [<span class="s">'Laravel'</span>, <span class="s">'.NET'</span>],
+    frontend: [<span class="s">'Vue'</span>, <span class="s">'React'</span>],
+    movil: [<span class="s">'Flutter'</span>],
+    pais: <span class="s">'El Salvador'</span>,
+);</code></pre>
+<pre class="codigo" role="tabpanel" id="cod-factura" aria-labelledby="tab-factura" tabindex="0" hidden><code><span class="v">$dte</span> = <span class="c">Dte</span>::<span class="f">desdeVenta</span>(<span class="v">$venta</span>);
+<span class="v">$dte</span>-&gt;<span class="f">validar</span>();
+<span class="v">$dte</span>-&gt;<span class="f">numerar</span>();
+<span class="v">$dte</span>-&gt;<span class="f">firmar</span>(<span class="v">$empresa</span>-&gt;certificado);
+<span class="v">$dte</span>-&gt;<span class="f">transmitir</span>();</code></pre>
+<pre class="codigo" role="tabpanel" id="cod-mision" aria-labelledby="tab-mision" tabindex="0" hidden><code><span class="k">final</span> <span class="v">mision</span> = <span class="c">Mision</span>(
+  lugar: <span class="s">'El Tunco'</span>,
+  trabajo: <span class="s">'Atender la pupusería'</span>,
+  idioma: <span class="s">'inglés'</span>,
+);</code></pre>
+                </div>
+                <div class="movil-portada">
+                    <img src="img/mision-mapa.webp" alt="Mapa del juego Misión El Salvador en un teléfono" width="780" height="1600">
+                </div>
+            </div>
         </div>
     </section>
 
-    <section id="experiencia" aria-labelledby="t-experiencia">
-        <div class="fila intro">
-            <div class="cuerpo"><h2 id="t-experiencia">Experiencia</h2></div>
+    <section id="proyectos" class="seccion" aria-labelledby="t-proyectos">
+        <div class="contenedor">
+            <header class="encabezado revelar">
+                <h2 id="t-proyectos">Proyectos propios</h2>
+                <p>El código es privado. Si quieres verlos funcionando, te hago una demostración.</p>
+            </header>
+
+            <div class="mosaico">
+                <article class="pieza facturacion revelar">
+                    <div class="facturacion-texto">
+                        <h3>Facturación electrónica para El Salvador</h3>
+                        <p>API que recibe una venta, arma el documento electrónico, lo firma y lo deja listo para Hacienda. Atiende a varias empresas a la vez.</p>
+                        <p class="estado">Funciona en modo simulado. Falta probarlo contra el servicio real de Hacienda.</p>
+                        <ul class="chips" aria-label="Hecho con">
+                            <li>Laravel 12</li><li>PostgreSQL</li><li>Redis</li><li>React</li><li>TypeScript</li>
+                        </ul>
+                    </div>
+
+                    <div class="venta">
+                        <h4>Venta de ejemplo</h4>
+                        <ul class="lineas">
+                            <li><span>2 almuerzos</span><span>$9.00</span></li>
+                            <li><span>1 café</span><span>$1.75</span></li>
+                            <li class="total"><span>Total</span><span>$10.75</span></li>
+                        </ul>
+                        <ol class="pasos" id="pasos">
+                            <li><strong>El sistema envía la venta</strong><span>Cada petición va firmada. Si se repite, no se factura dos veces.</span></li>
+                            <li><strong>Se valida y se numera</strong><span>Contra los esquemas de Hacienda, antes de firmar.</span></li>
+                            <li><strong>Se firma</strong><span>Con el certificado de cada empresa.</span></li>
+                            <li><strong>Se transmite</strong><span>Si Hacienda no responde, queda en cola y se reintenta.</span></li>
+                            <li><strong>Se avisa de vuelta</strong><span>El sistema que vendió recibe el estado del documento.</span></li>
+                        </ol>
+                        <p class="resultado solo-js" id="resultado" role="status"></p>
+                        <button type="button" class="boton boton-amarillo solo-js" id="procesar">Procesar venta</button>
+                    </div>
+
+                    <ul class="cifras">
+                        <li><strong>11</strong> tipos de documento</li>
+                        <li>Libros de <strong>IVA</strong></li>
+                        <li>Más de <strong>600</strong> pruebas automáticas</li>
+                    </ul>
+                </article>
+
+                <article class="pieza restaurante revelar">
+                    <h3>Restaurante, de la mesa a la factura</h3>
+                    <p>El cliente pide desde el QR de su mesa, cocina lo recibe y caja lo cobra y lo factura.</p>
+                    <div class="pedido solo-js">
+                        <div class="celular">
+                            <p class="celular-titulo">Mesa 4</p>
+                            <ul>
+                                <li><span>Pupusas</span><button type="button" class="mas" data-plato="Pupusas" aria-label="Pedir Pupusas">+</button></li>
+                                <li><span>Ensalada</span><button type="button" class="mas" data-plato="Ensalada" aria-label="Pedir Ensalada">+</button></li>
+                                <li><span>Limonada</span><button type="button" class="mas" data-plato="Limonada" aria-label="Pedir Limonada">+</button></li>
+                            </ul>
+                        </div>
+                        <div class="cocina">
+                            <h4>Cocina</h4>
+                            <p id="sin-pedidos">Sin pedidos</p>
+                            <ul id="comandas" aria-live="polite"></ul>
+                        </div>
+                    </div>
+                    <p class="nota solo-js">Muestra con datos de ejemplo</p>
+                    <ul class="chips" aria-label="Hecho con">
+                        <li>Laravel 12</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li>
+                    </ul>
+                </article>
+
+                <article class="pieza academica revelar">
+                    <h3>Plataforma académica</h3>
+                    <p>Matrículas, cuotas, tareas y notas, con portal para el alumno y su encargado.</p>
+                    <div class="cuenta">
+                        <h4>Estado de cuenta de ejemplo</h4>
+                        <ul>
+                            <li><span>Matrícula</span><span class="etiqueta pagada">Pagada</span></li>
+                            <li><span>Cuota 1</span><span class="etiqueta pagada">Pagada</span></li>
+                            <li><span>Cuota 2</span><span class="etiqueta pendiente">Pendiente</span></li>
+                        </ul>
+                    </div>
+                    <p class="estado">Versión inicial terminada, sin desplegar todavía.</p>
+                    <ul class="chips" aria-label="Hecho con">
+                        <li>Laravel 12</li><li>PostgreSQL</li><li>React</li><li>Tailwind CSS</li>
+                    </ul>
+                </article>
+
+                <article class="pieza mision revelar">
+                    <div class="mision-texto">
+                        <h3>Misión El Salvador</h3>
+                        <p>Juego para aprender inglés atendiendo turistas en lugares reales del país. Funciona sin internet.</p>
+                        <p class="estado">Prototipo jugable en Android, todavía sin publicar.</p>
+                        <ul class="chips" aria-label="Hecho con">
+                            <li>Flutter</li><li>Dart</li>
+                        </ul>
+                    </div>
+                    <div class="abanico" tabindex="0" role="region" aria-label="Capturas de Misión El Salvador">
+                        <img src="img/mision-ruta-de-las-flores.webp" alt="Conversación en inglés con una visitante en un café de Ataco" width="780" height="1600" loading="lazy">
+                        <img src="img/mision-mapa.webp" alt="Mapa de El Salvador con nueve misiones numeradas" width="780" height="1600" loading="lazy">
+                        <img src="img/mision-pasaporte.webp" alt="Pasaporte del juego con los sellos de cada lugar" width="780" height="1600" loading="lazy">
+                    </div>
+                </article>
+
+                <div class="abierto revelar">
+                    <h3>Código que sí puedes abrir</h3>
+                    <p>Son ejercicios y prácticas, más pequeños que lo anterior.</p>
+                    <ul class="repos">
+                        <li><a href="https://github.com/deal98/tienda" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><strong>tienda</strong><span>API en Laravel</span></a></li>
+                        <li><a href="https://github.com/deal98/tienda-app" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><strong>tienda-app</strong><span>la interfaz de esa tienda, en React</span></a></li>
+                        <li><a href="https://github.com/deal98/cursoapis" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><strong>cursoapis</strong><span>Web API en ASP.NET Core con Entity Framework</span></a></li>
+                        <li><a href="https://github.com/deal98/BlazorAppVisualStudio" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><strong>BlazorApp<wbr>VisualStudio</strong><span>catálogo de productos en Blazor</span></a></li>
+                        <li><a href="https://github.com/deal98/crudcore" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><strong>crudcore</strong><span>agenda de contactos en ASP.NET MVC con procedimientos almacenados</span></a></li>
+                    </ul>
+                </div>
+            </div>
         </div>
-        <ol class="diario">
-            <li class="fila">
-                <p class="margen">2026</p>
-                <div class="cuerpo">
-                    <h3>ITPROJECT41</h3>
-                    <p class="cargo">Desarrollador full stack</p>
-                    <p>Plataforma hospitalaria de la Red Nacional de Hospitales de El Salvador. Trabajé en las APIs y pantallas de módulos clínicos y administrativos, el inicio de sesión único con Keycloak, la integración de mensajería clínica HL7 y los despliegues automáticos.</p>
-                    <p class="herramientas">Laravel, Vue 3, PrimeVue, SQL Server, Keycloak, GitLab CI/CD, Docker</p>
-                </div>
-            </li>
-            <li class="fila">
-                <p class="margen">2025</p>
-                <div class="cuerpo">
-                    <h3>Medicpro S.A. de C.V.</h3>
-                    <p class="cargo">Desarrollador full stack</p>
-                    <p>Mantuve y mejoré el sistema de inventarios. También di soporte y capacité al personal que lo usaba.</p>
-                    <p class="herramientas">CodeIgniter 3, PHP, MySQL, jQuery</p>
-                </div>
-            </li>
-            <li class="fila">
-                <p class="margen">2019–2024</p>
-                <div class="cuerpo">
-                    <h3>Conta Smart S.A. de C.V.</h3>
-                    <p class="cargo">Desarrollador full stack y soporte técnico</p>
-                    <p>Hice la API y la app móvil con la que los pacientes consultan su historial y agendan citas, los expedientes clínicos con módulos por especialidad y los recordatorios automáticos por WhatsApp y correo.</p>
-                    <p class="herramientas">Laravel, MySQL, Flutter, WhatsApp API</p>
-                </div>
-            </li>
-            <li class="fila">
-                <p class="margen">2019</p>
-                <div class="cuerpo">
-                    <h3>Universidad Salvadoreña Alberto Masferrer</h3>
-                    <p class="cargo">Programador full stack</p>
-                    <p>Desarrollé mejoras para el sistema de inventarios.</p>
-                    <p class="herramientas">CodeIgniter 3, MySQL, Bootstrap</p>
-                </div>
-            </li>
-        </ol>
     </section>
 
-    <section id="estudios" aria-labelledby="t-estudios">
-        <div class="fila intro">
-            <div class="cuerpo"><h2 id="t-estudios">Estudios</h2></div>
-        </div>
-        <ul class="diario estudios">
-            <li class="fila"><p class="margen">En curso</p><p class="cuerpo">Especialidad en Ciberseguridad, ESTI</p></li>
-            <li class="fila"><p class="margen">2022</p><p class="cuerpo">Técnico en Tecnologías de la Información, Universidad Politécnica de El Salvador (en pausa)</p></li>
-            <li class="fila"><p class="margen">2019</p><p class="cuerpo">Programador Analista en PHP, Universidad Salvadoreña Alberto Masferrer</p></li>
-            <li class="fila"><p class="margen">2015–2017</p><p class="cuerpo">Técnico Contador, Instituto Nacional San Rafael Cedros</p></li>
-        </ul>
-        <div class="fila idiomas">
-            <p class="cuerpo">Hablo español e inglés B1, que sigo estudiando.</p>
+    <section id="herramientas" class="seccion seccion-blanca" aria-labelledby="t-herramientas">
+        <div class="contenedor">
+            <header class="encabezado revelar">
+                <h2 id="t-herramientas">Con qué trabajo</h2>
+            </header>
+            <div class="grupos revelar">
+                <div class="grupo">
+                    <i class="fa-solid fa-server" aria-hidden="true"></i>
+                    <h3>Backend</h3>
+                    <ul class="chips">
+                        <li>Laravel</li><li>CodeIgniter 3</li><li>PHP</li><li>.NET Core</li><li>Entity Framework</li><li>Node.js</li>
+                    </ul>
+                </div>
+                <div class="grupo">
+                    <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+                    <h3>Frontend y móvil</h3>
+                    <ul class="chips">
+                        <li>Vue 3</li><li>PrimeVue</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Flutter</li>
+                    </ul>
+                </div>
+                <div class="grupo">
+                    <i class="fa-solid fa-database" aria-hidden="true"></i>
+                    <h3>Datos y accesos</h3>
+                    <ul class="chips">
+                        <li>SQL Server</li><li>MySQL</li><li>PostgreSQL</li><li>Keycloak</li><li>HL7 con Mirth Connect</li>
+                    </ul>
+                </div>
+                <div class="grupo">
+                    <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+                    <h3>Despliegue</h3>
+                    <ul class="chips">
+                        <li>Docker</li><li>GitLab CI/CD</li><li>Linux</li><li>Git</li><li>Scrum</li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section id="contacto" class="fila contacto" aria-labelledby="t-contacto">
-        <div class="cuerpo">
-            <h2 id="t-contacto">Escríbeme</h2>
-            <p class="solo-js">Cuéntame qué necesitas. El botón abre tu correo o WhatsApp con el mensaje ya escrito; solo tienes que enviarlo.</p>
-            <div class="contacto-rejilla">
+    <section id="experiencia" class="seccion" aria-labelledby="t-experiencia">
+        <div class="contenedor experiencia-rejilla">
+            <div>
+                <header class="encabezado revelar">
+                    <h2 id="t-experiencia">Experiencia</h2>
+                </header>
+                <ol class="linea">
+                    <li class="revelar">
+                        <div class="empleo">
+                            <span class="anio">2026</span>
+                            <h3>ITPROJECT41</h3>
+                            <p class="cargo">Desarrollador full stack</p>
+                            <p>Plataforma de la Red Nacional de Hospitales: APIs, pantallas clínicas, acceso único y despliegues.</p>
+                        </div>
+                    </li>
+                    <li class="revelar">
+                        <div class="empleo">
+                            <span class="anio">2025</span>
+                            <h3>Medicpro S.A. de C.V.</h3>
+                            <p class="cargo">Desarrollador full stack</p>
+                            <p>Mejoras y soporte del sistema de inventarios.</p>
+                        </div>
+                    </li>
+                    <li class="revelar">
+                        <div class="empleo">
+                            <span class="anio">2019–2024</span>
+                            <h3>Conta Smart S.A. de C.V.</h3>
+                            <p class="cargo">Desarrollador full stack y soporte técnico</p>
+                            <p>API, app móvil de citas, expedientes clínicos y recordatorios por WhatsApp.</p>
+                        </div>
+                    </li>
+                    <li class="revelar">
+                        <div class="empleo">
+                            <span class="anio">2019</span>
+                            <h3>Universidad Salvadoreña Alberto Masferrer</h3>
+                            <p class="cargo">Programador full stack</p>
+                            <p>Mejoras del sistema de inventarios.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+
+            <aside id="estudios" class="estudios revelar" aria-labelledby="t-estudios">
+                <h2 id="t-estudios">Estudios</h2>
+                <ul>
+                    <li><strong>Especialidad en Ciberseguridad</strong><span>ESTI (en curso)</span></li>
+                    <li><strong>Técnico en Tecnologías de la Información</strong><span>Universidad Politécnica de El Salvador (en pausa)</span></li>
+                    <li><strong>Programador Analista en PHP</strong><span>Universidad Salvadoreña Alberto Masferrer</span></li>
+                    <li><strong>Técnico Contador</strong><span>Instituto Nacional San Rafael Cedros</span></li>
+                </ul>
+                <p class="idiomas"><i class="fa-solid fa-language" aria-hidden="true"></i> Español nativo, inglés B1</p>
+            </aside>
+        </div>
+    </section>
+
+    <section id="contacto" class="seccion" aria-labelledby="t-contacto">
+        <div class="contenedor">
+            <div class="contacto revelar">
+                <div class="contacto-info">
+                    <h2 id="t-contacto">Escríbeme</h2>
+                    <p class="solo-js">Escribe tu mensaje y envíalo por correo o WhatsApp.</p>
+                    <ul class="datos">
+                        <li>
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            <a href="mailto:diego.arturo.lopez98@gmail.com">diego.arturo.lopez98@gmail.com</a>
+                            <button type="button" id="copiar" class="boton boton-contorno solo-js">Copiar correo</button>
+                            <span id="copiado" aria-live="polite"></span>
+                        </li>
+                        <li>
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                            <a href="https://wa.me/50361044860" rel="noopener">WhatsApp +503 6104-4860</a>
+                        </li>
+                        <li>
+                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                            <a href="https://github.com/deal98" rel="noopener">github.com/deal98</a>
+                        </li>
+                    </ul>
+                </div>
                 <form id="formulario" class="solo-js">
                     <label for="nombre">Tu nombre</label>
                     <input id="nombre" name="nombre" type="text" autocomplete="name" required>
                     <label for="mensaje">Mensaje</label>
                     <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
                     <div class="acciones">
-                        <button class="boton" type="submit">Enviar por correo</button>
-                        <button class="boton secundario" type="button" id="por-whatsapp">Enviar por WhatsApp</button>
+                        <button class="boton boton-indigo" type="submit">Enviar por correo</button>
+                        <button class="boton boton-borde" type="button" id="por-whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar por WhatsApp</button>
                     </div>
                 </form>
-                <ul class="datos">
-                    <li>
-                        <a href="mailto:diego.arturo.lopez98@gmail.com">diego.arturo.lopez98@gmail.com</a>
-                        <button type="button" id="copiar" class="boton secundario solo-js">Copiar correo</button>
-                        <span id="copiado" aria-live="polite"></span>
-                    </li>
-                    <li><a href="https://wa.me/50361044860" rel="noopener">WhatsApp +503 6104-4860</a></li>
-                    <li><a href="https://github.com/deal98" rel="noopener">github.com/deal98</a></li>
-                </ul>
             </div>
         </div>
     </section>
 </main>
 
-<footer class="fila pie">
-    <p class="cuerpo">Diego Lopez, El Salvador</p>
+<footer class="pie">
+    <p class="contenedor">Diego Lopez, El Salvador</p>
 </footer>
 </body>
 </html>

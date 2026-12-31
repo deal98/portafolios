@@ -1,18 +1,19 @@
 # Portafolio de Diego Lopez
 
-Página personal en HTML, CSS y JavaScript, sin framework ni compilación: proyectos, experiencia, estudios y contacto.
+Página personal en HTML, CSS y JavaScript, sin framework ni compilación: proyectos, herramientas, experiencia, estudios y contacto.
 Publicada en <https://deal98.github.io/portafolios/>.
 
 ## Archivos
 
 - `index.html`: la página y todos sus textos.
 - `css/styles.css`: estilos; los colores están al principio, en `:root`.
-- `js/main.js`: formulario de contacto y botón para copiar el correo.
-- `img/`: capturas de Misión El Salvador.
+- `js/main.js`: formulario de contacto, copiar el correo, menú, pestañas de código, muestras de proyectos y aparición de bloques.
+- `img/`: capturas de Misión El Salvador e imagen para compartir (`portada.png`).
 
 ## Cómo verlo
 
 Ejecuta `npx serve` en esta carpeta, o abre `index.html` en el navegador.
+Las fuentes (Google Fonts) y los iconos (Font Awesome) se cargan de internet.
 
 ## Cómo editar
 
