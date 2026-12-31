@@ -191,3 +191,6 @@ arrancarAlVer(document.querySelector('.cocina'), () => {
     platos[0].click();
     setTimeout(() => platos[2].click(), 900);
 });
+
+// Año del pie
+document.getElementById('anio').textContent = new Date().getFullYear();
